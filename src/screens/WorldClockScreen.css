@@ -1,0 +1,74 @@
+.clock-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clock-info h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.clock-diff {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.clock-time-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clock-time {
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+.btn-icon-small {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-icon-small:active {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zone-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.zone-item:active {
+  background-color: var(--bg-tertiary);
+}
+
+.zone-id {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}

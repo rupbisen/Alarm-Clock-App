@@ -1,0 +1,254 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 5000; /* Extremely high to avoid any overlap issues */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  animation: modalFadeIn 0.2s ease-out forwards;
+}
+
+.modal-content {
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-modal-enter {
+  animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideIn {
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: var(--spacing-lg);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Dynamic Pricing Styles */
+.dynamic-pricing-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-total-header {
+  background-color: var(--bg-tertiary);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid rgba(10, 132, 255, 0.1);
+  margin-bottom: var(--spacing-md);
+}
+
+.total-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.total-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--accent-primary);
+  font-weight: 800;
+}
+
+.total-value span {
+  font-size: 2rem;
+}
+
+.total-value small {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.plan-type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-tertiary);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+  margin-bottom: var(--spacing-md);
+}
+
+.plan-btn {
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plan-btn.active {
+  background-color: var(--bg-primary);
+  color: var(--accent-primary);
+}
+
+.discount-tag {
+  font-size: 0.6rem;
+  background-color: var(--success);
+  color: white;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.feature-selection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--spacing-md);
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.feature-select-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-tertiary);
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+.pricing-footer {
+  text-align: center;
+}
+
+.security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  margin-bottom: 8px;
+}
+
+/* Payment Options Styles */
+.payment-group label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.payment-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: var(--bg-tertiary);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.upi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.upi-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.upi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.upi-icon.gpay { background-color: #4285F4; color: white; }
+.upi-icon.phonepe { background-color: #5F259F; color: white; }
+.upi-icon.paytm { background-color: #00BAF2; color: white; }
+.upi-icon.bhim { background-color: #E21D26; color: white; }
+
+.upi-item span {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+/* Premium Highlight Button */
+.btn-premium-highlight {
+  background: var(--accent-gradient);
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(10, 132, 255, 0.4);
+  transition: all 0.2s;
+}
+
+.btn-premium-highlight:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(10, 132, 255, 0.3);
+}
+
+.sm-btn {
+  padding: 6px 14px;
+  font-size: 0.75rem;
+}

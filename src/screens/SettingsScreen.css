@@ -1,0 +1,56 @@
+.settings-page {
+  padding-bottom: 100px;
+}
+
+.settings-section {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.settings-item:active {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.settings-item.no-border {
+  border-bottom: none;
+}
+
+.settings-item.danger span {
+  color: #FF453A;
+}
+
+.settings-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.settings-icon-box.blue { background-color: #0A84FF; }
+.settings-icon-box.green { background-color: #34C759; }
+.settings-icon-box.red { background-color: #FF3B30; }
+
+.settings-item span {
+  font-size: 1rem;
+  font-weight: 500;
+}
